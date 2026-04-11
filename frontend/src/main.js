@@ -1,11 +1,26 @@
-import './assets/main.css'
+// importa vue
+import { createApp } from "vue";
 
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
+// importamos el componente principal
+import App from './App.vue';
 
-const app = createApp(App)
+// importamos pinia para estado global
+import { createPinia } from "pinia";
 
-app.use(router)
+// importamos el router
+import router from "./router";
 
-app.mount('#app')
+// creamos la app de vue
+const app = createApp(App);
+
+// creamos instancia de pinia
+const pinia = createPinia();
+
+// activamos pinia en toda la aplicacion
+app.use(pinia);
+
+// activamos el router para navegar entre paginas
+app.use(router);
+
+// montamos la app en el div con id app
+app.mount('#app');
